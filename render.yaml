@@ -1,0 +1,18 @@
+# Render Blueprint for the wardrobe alliance-resolver.
+# Deploy via: Render dashboard -> New -> Blueprint -> connect the repo containing this file.
+# Free plan: sleeps after 15 min idle; first request after sleep takes ~30-60s to wake.
+services:
+  - type: web
+    name: alliance-resolver
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Alliance keys are set in the Render dashboard (Environment), never in this file.
+      # TAOBAO_APP_KEY / TAOBAO_APP_SECRET / TAOBAO_PID
+      # PDD_CLIENT_ID / PDD_CLIENT_SECRET / PDD_PID
+      # AGGREGATOR_ENABLED / AGGREGATOR_BASE_URL / AGGREGATOR_API_KEY
